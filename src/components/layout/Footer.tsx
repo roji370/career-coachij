@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { SOCIAL_LINKS } from "@/lib/constants";
 
@@ -63,9 +64,15 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white font-bold text-lg">
-                C
+            <Link href="/" className="flex items-center gap-2 mb-4 group">
+              <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 overflow-hidden shadow-lg group-hover:scale-105 transition-transform duration-300">
+                <Image
+                  src="/logo-icon.png"
+                  alt="CareerCoachIJ Logo"
+                  width={28}
+                  height={28}
+                  className="object-contain"
+                />
               </div>
               <div className="flex flex-col">
                 <span className="font-heading font-bold text-lg leading-tight text-white">

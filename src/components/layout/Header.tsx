@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, Phone, GraduationCap, Users } from "lucide-react";
+import Image from "next/image";
+import { Menu, X, ChevronDown, Phone, Users } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -48,10 +49,17 @@ export default function Header() {
       )}
     >
       <div className="container-main flex items-center justify-between">
-        {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group" onClick={() => setIsMobileOpen(false)}>
-          <div className="relative w-10 h-10 rounded-xl gradient-accent flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform duration-300">
-            <GraduationCap className="w-5 h-5 text-white" />
+          <div className="relative w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300 border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] overflow-hidden">
+            {/* White blur glow behind logo */}
+            <div className="absolute w-7 h-7 rounded-full bg-white/60 blur-lg pointer-events-none" />
+            <Image
+              src="/logo-icon.png"
+              alt="CareerCoachIJ Logo"
+              width={28}
+              height={28}
+              className="object-contain relative z-10"
+            />
           </div>
           <div className="flex flex-col">
             <span className="font-heading font-extrabold text-xl leading-tight text-white tracking-tight">
